@@ -1,7 +1,7 @@
 // The browser can only speak one of these authored examples.
 const samples = {
   intro: {
-    text: 'Hey, I’m TJ. I design and build websites in Los Angeles. You can ask about my first app, my work or the site that got me hired.',
+    text: 'Hey, I’m TJ. I design and build websites in Los Angeles. One of them got me hired. Want to hear how?',
     next: ['How did you get hired?', 'Why Shopify?', 'How did you start coding?']
   },
   hired: {
@@ -57,13 +57,14 @@ const samples = {
     next: ['What do you design?', 'How did you get hired?', 'Why Shopify?']
   },
   fallback: {
-    text: 'I don’t have a sample for that one yet. Try asking how I started coding, what I built for a clothing designer or how this project got me hired.',
+    text: 'I didn’t write a sample for that one. Try it in the live chat on my site, or pick a question below.',
     next: ['How did you start coding?', 'Tell me about the jackets', 'How did you get hired?']
   }
 }
 
 const rules = [
   [/\b(contact|email|reach|price|budget|rate|hire you|work together|available|hire tj|work with)\b/, 'contact'],
+  [/^(yes|yeah|sure) *$/, 'hired'],
   [/\b(hired|internship|job|interview|career)\b/, 'hired'],
   [/\b(voice|audio|microphone|speak|mic)\b/, 'voice'],
   [/\b(chat|chatbot|talk to tj|portfolio|ai|it work)\b/, 'talk'],

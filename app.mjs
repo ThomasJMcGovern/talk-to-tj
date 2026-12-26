@@ -10,7 +10,7 @@ const words = find('#words')
 const question = find('#question')
 const suggestions = find('#suggestions')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
-const animate = ribbon(find('canvas'), find('h1'), motion)
+const animate = ribbon(find('canvas'), find('#portrait'), motion)
 
 let voiceEnabled = false
 let activeId = 'intro'
@@ -25,10 +25,10 @@ function updateVoice() {
   voice.setAttribute('aria-pressed', String(voiceEnabled))
   voice.querySelector('span').textContent = !localVoice ? 'Text only' :
     voiceEnabled ? 'Device voice on' : 'Device voice off'
-  const note = !localVoice ? 'No local English voice found. Type or pick a sample question.' :
+  const note = !localVoice ? 'Text samples only on this device. Try voice in the live chat.' :
     voiceFailed ? 'Voice playback stopped. You can still read the answer or try again.' :
     voiceEnabled ? 'A device voice reads the samples. Ask again anytime to interrupt.' :
-    'Sample answers only. Questions stay in this tab.'
+    'Written samples. Questions stay in this tab.'
   find('#note').textContent = note
 }
 
@@ -55,7 +55,8 @@ function speak(text, done, fail) {
 }
 
 function draw(state) {
-  words.textContent = state.text
+  if (words.dataset.full !== reply(state.id).text) words.dataset.full = reply(state.id).text
+  words.firstElementChild.textContent = state.text
   words.dataset.streaming = String(state.text !== reply(state.id).text)
   if (state.error && !voiceFailed) {
     voiceFailed = true
@@ -73,6 +74,7 @@ function draw(state) {
   if (!busy) {
     find('#transcript').textContent = state.text
     find('#contact').hidden = state.id !== 'contact'
+    find('#more').hidden = state.id !== 'fallback'
   }
 }
 
@@ -82,6 +84,7 @@ function playAnswer(instant = motion.matches) {
   voiceFailed = false
   updateVoice()
   find('#contact').hidden = true
+  find('#more').hidden = true
   player.start(activeId, { aloud: voiceEnabled, instant })
 }
 

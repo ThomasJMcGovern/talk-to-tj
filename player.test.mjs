@@ -130,3 +130,8 @@ test('every suggested question opens another topic', () => {
   }
   assert.equal(seen.size, 15)
 })
+
+test('a short answer follows the opening invitation without overriding a specific question', () => {
+  assert.equal(match('Yes!'), 'hired')
+  assert.equal(match('Yes, tell me about Shopify'), 'shopify')
+})

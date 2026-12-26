@@ -3,53 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b0d19">
-  <meta name="description" content="Try interrupting a voice interface. A small, browser-only companion to TJ McGovern’s interactive portfolio.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-  <title>Talk to TJ · Voice interface demo</title>
+  <meta name="theme-color" content="#213feb">
+  <meta name="description" content="Interview TJ McGovern on his portfolio, or try interrupting a reply in this browser demo.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Talk to TJ · Interview demo</title>
+  <link rel="icon" href="./assets/face.webp">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="https://teejmcgovern.com/"><span aria-hidden="true">TJ</span> TJ McGovern</a>
-    <nav aria-label="Project">
-      <a href="https://teejmcgovern.com/work/talk-to-tj">Full story</a>
-      <a href="https://github.com/ThomasJMcGovern/talk-to-tj">GitHub</a>
-    </nav>
-  </header>
-
   <main>
-    <div class="title">
-      <canvas aria-hidden="true"></canvas>
-      <h1>Talk to TJ</h1>
-    </div>
-    <section aria-label="Voice interface demo">
-      <div class="controls">
-        <button id="voice" type="button" aria-pressed="false" aria-describedby="note">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4"/>
-          </svg><span>Device voice off</span>
-        </button>
-        <button id="play" type="button">
-          <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true">
-            <path id="symbol" d="M3 3v5h5 M3 8a6.5 6.5 0 1 1 1 5"/>
-          </svg><span>Replay</span>
-        </button>
+    <header>
+      <a class="brand" href="https://teejmcgovern.com/"><img src="./assets/signature.svg" alt="TJ McGovern"></a>
+      <div class="poster">
+        <div class="art">
+          <canvas aria-hidden="true"></canvas>
+          <img id="portrait" src="./assets/face.png" alt="">
+        </div>
+        <h1>Talk to <em>TJ.</em></h1>
       </div>
-      <p id="question" hidden></p>
-      <div class="answer">
-        <p id="words" aria-hidden="true">Hey, I’m TJ. I design and build websites in Los Angeles. You can ask about my first app, my work or the site that got me hired.</p>
-        <p class="sr" id="transcript" aria-live="polite" aria-atomic="true"></p>
-        <a hidden id="contact" href="https://teejmcgovern.com/contact">Tell me about your idea</a>
+      <nav aria-label="Project">
+        <a href="https://teejmcgovern.com/work/talk-to-tj">How I built it</a>
+        <a href="https://github.com/ThomasJMcGovern/talk-to-tj">GitHub</a>
+      </nav>
+    </header>
+    <section aria-label="Interview demo">
+      <div class="intro">
+        <h2>Sample interview</h2>
+        <a class="live" href="https://teejmcgovern.com/work/talk-to-tj#ask-anything">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4M7 5v14M12 2v20M17 7v10M22 10v4"/></svg>
+          Open live chat
+        </a>
       </div>
-      <div id="suggestions" aria-label="Suggested questions" role="group"></div>
-      <form aria-label="Ask a question" autocomplete="off">
-        <input id="message" type="text" placeholder="Ask about my work…" enterkeyhint="send" aria-label="Type a question for TJ" maxlength="180" spellcheck="false" required>
-        <button id="send" type="submit">Ask</button>
-      </form>
-      <p id="note" role="status">Sample answers only. Questions stay in this tab.</p>
-      <noscript>Turn on JavaScript to try the demo, or read the full story above.</noscript>
+      <div class="conversation">
+        <p id="question" hidden></p>
+        <div class="answer">
+          <p id="words" aria-hidden="true"><span>Hey, I’m TJ. I design and build websites in Los Angeles. One of them got me hired. Want to hear how?</span></p>
+          <p class="sr" id="transcript" aria-live="polite" aria-atomic="true"></p>
+          <a hidden id="contact" href="https://teejmcgovern.com/contact">Tell me about your idea</a>
+          <a hidden id="more" href="https://teejmcgovern.com/work/talk-to-tj#ask-anything">Ask in the live chat</a>
+        </div>
+        <div class="controls">
+          <button id="play" type="button">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path id="symbol" d="M3 3v5h5 M3 8a6.5 6.5 0 1 1 1 5"/></svg><span>Replay</span>
+          </button>
+          <button id="voice" type="button" aria-pressed="false" aria-describedby="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg>
+            <span>Device voice off</span>
+          </button>
+        </div>
+      </div>
+      <div class="prompts">
+        <div id="suggestions" aria-label="Suggested questions" role="group"></div>
+        <form aria-label="Ask a question" autocomplete="off">
+          <input id="message" type="text" placeholder="Your question…" enterkeyhint="send" aria-label="Type a question for TJ" maxlength="180" spellcheck="false" required>
+          <button id="send" type="submit">Ask</button>
+        </form>
+        <p id="note" role="status">Written samples. Questions stay in this tab.</p>
+        <noscript>Turn on JavaScript to try the sample interview.</noscript>
+      </div>
     </section>
   </main>
 </body>

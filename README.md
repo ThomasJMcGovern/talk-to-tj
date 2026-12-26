@@ -1,12 +1,14 @@
 # Talk to TJ
 
-[Try the voice demo](https://thomasjmcgovern.github.io/talk-to-tj/) · [Read the original story](https://teejmcgovern.com/work/talk-to-tj)
+**[Talk to TJ live](https://teejmcgovern.com/work/talk-to-tj#ask-anything)** · [Try the browser demo](https://thomasjmcgovern.github.io/talk-to-tj/) · [Read the story](https://teejmcgovern.com/work/talk-to-tj)
 
-I built a portfolio you could interview. It helped me land my first AI engineering internship. For this standalone demo, I picked a small problem that’s easy to hear when it goes wrong. What happens if you ask another question while the first answer is still playing?
+I built a portfolio you could interview. It helped me land my first AI engineering internship. On my site, type a question or choose **Start voice** to talk to the AI version of me.
 
-[![Talk to TJ, a voice interface demo](https://teejmcgovern.com/studio/media/grid-talk-to-tj.webp)](https://thomasjmcgovern.github.io/talk-to-tj/)
+[![Open the live Talk to TJ interview](https://teejmcgovern.com/studio/media/grid-talk-to-tj.webp)](https://teejmcgovern.com/work/talk-to-tj#ask-anything)
 
-## Try interrupting me
+## Try interrupting a reply
+
+The [standalone demo](https://thomasjmcgovern.github.io/talk-to-tj/) isolates one part of that experience. What happens if you ask another question while the first answer is still playing?
 
 1. Turn on **Device voice** if your browser offers a local English voice. The voice comes from your device.
 2. Ask “How did you start coding?” and pick “What was the app?” halfway through the reply.
@@ -38,3 +40,5 @@ node --test
 ```
 
 No dependencies to install or accounts to set up.
+
+The [Outfit typeface](./assets/outfit-OFL.txt) is included under the SIL Open Font License.

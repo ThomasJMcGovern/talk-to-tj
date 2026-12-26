@@ -1,12 +1,13 @@
-// A line drawing, not a recording or an amplitude meter. Let the ink settle
-// between turns so the page does no continuous drawing while it is idle.
-export function ribbon(canvas, title, motion) {
+// Pen strokes fan out from the portrait. Animation follows the reply's
+// playback state and never needs microphone access or a running audio graph.
+export function ribbon(canvas, portrait, motion) {
   const context = canvas.getContext('2d')
   if (!context) return () => {}
   let frame
   let active = false
   let width, height, length
-  let origin = performance.now()
+  let phase = 0
+  let last = 0
 
   function resize() {
     width = canvas.clientWidth
@@ -15,37 +16,31 @@ export function ribbon(canvas, title, motion) {
     canvas.width = Math.round(width * scale)
     canvas.height = Math.round(height * scale)
     context.setTransform(scale, 0, 0, scale, 0, 0)
-    length = (width - title.offsetWidth) / 2 - Math.min(38, width * .038)
-    paint(0)
+    length = (width - portrait.offsetWidth) / 2 - Math.min(30, width * .047)
+    paint()
   }
 
-  function paint(time) {
+  function paint() {
     context.clearRect(0, 0, width, height)
     if (length <= 0) return
-    const lines = width < 650 ? 30 : 48
+    const lines = height < 150 ? 13 : 18
+    context.lineWidth = Math.min(1.55, Math.max(.76, height / 202))
+    context.strokeStyle = '#fff'
+    context.globalAlpha = .95
     for (const side of [1, -1]) {
       context.save()
       context.translate(side === 1 ? 0 : width, height / 2)
       context.scale(side, side)
-      const ink = context.createLinearGradient(0, 0, length, 0)
-      ink.addColorStop(0, '#2c48f4')
-      ink.addColorStop(.26, '#557cff')
-      ink.addColorStop(.52, '#92c6ff')
-      ink.addColorStop(.81, '#3555ff')
-      ink.addColorStop(1, '#668eff')
-      context.strokeStyle = ink
-      context.lineWidth = width < 650 ? .8 : 1.1
-      context.globalAlpha = .85
       for (let n = 0; n < lines; n++) {
-        const depth = n / (lines - 1)
+        const depth = (n / (lines - 1)) - .5
         context.beginPath()
-        for (let x = 0; x <= 105; x++) {
-          const u = x / 105
-          const phase = time * 1.6 + depth * 1.7 + u * 8.2
-          const hair = .27 * Math.sin(phase) + .12 * (depth - .5) * Math.cos(u * 6 - time)
-          const bend = .12 * Math.sin(u * 5.5 - time + depth * 3.8)
-          const taper = 1 - u ** 4
-          context.lineTo(u * length, (hair + bend) * height * taper)
+        for (let x = 0; x <= 130; x++) {
+          const u = x / 130
+          const angle = u * Math.PI * 2.30 - .83 - phase
+          const sweep = .295 * Math.sin(angle)
+          const twist = depth * .38 * Math.cos(6.85 * u - .45 - phase * .84)
+          const bend = depth ** 2 * .15 * Math.cos(angle + 2.5)
+          context.lineTo(length * u, height * (sweep + twist + bend) * (1 - u ** 9))
         }
         context.stroke()
       }
@@ -54,7 +49,9 @@ export function ribbon(canvas, title, motion) {
   }
 
   function tick(now) {
-    paint((now - origin) / 1000)
+    phase += Math.min(now - last, 50) * .003
+    last = now
+    paint()
     if (active && !motion.matches) frame = requestAnimationFrame(tick)
   }
 
@@ -62,14 +59,15 @@ export function ribbon(canvas, title, motion) {
     cancelAnimationFrame(frame)
     active = value
     if (active && !motion.matches) {
-      origin = performance.now()
+      last = performance.now()
       frame = requestAnimationFrame(tick)
-    } else if (motion.matches) paint(0)
+    }
   }
 
   resize()
-  new ResizeObserver(resize).observe(title)
-  window.addEventListener('resize', resize)
+  const observer = new ResizeObserver(resize)
+  observer.observe(canvas)
+  observer.observe(portrait)
   motion.addEventListener('change', () => setActive(active))
   return setActive
 }
